@@ -5,7 +5,7 @@ import { BEST_DEALS } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
 
 export default function DealsSection() {
-  const { addToCart, toggleWishlist, isInWishlist, searchQuery, selectedCategory } = useStore();
+  const { addToCart, toggleWishlist, isInWishlist, searchQuery, selectedCategory, setSelectedCategory } = useStore();
 
   const filteredDeals = BEST_DEALS.filter((product) => {
     const matchesSearch =
@@ -23,7 +23,7 @@ export default function DealsSection() {
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6" id="deals">
-      <div className="flex flex-wrap justify-between items-end gap-3 mb-6">
+      <div className="flex flex-wrap justify-between items-end gap-3 mb-5">
         <div>
           <div className="flex items-center gap-2">
             <span
@@ -40,21 +40,71 @@ export default function DealsSection() {
             Grab the best offers before they&apos;re gone! Handpicked daily discounts.
           </p>
         </div>
-        <a
-          className="text-blue-600 hover:text-blue-800 font-bold text-sm flex items-center gap-1 group"
-          href="#deals"
-        >
-          <span>View All Deals</span>
-          <span className="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">
-            arrow_forward
-          </span>
-        </a>
+        <div className="flex items-center gap-3">
+          {selectedCategory && (
+            <button
+              onClick={() => setSelectedCategory(null)}
+              className="text-xs font-bold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-xl transition flex items-center gap-1 cursor-pointer"
+            >
+              <span>Clear Filter</span>
+              <span className="material-symbols-outlined text-sm">close</span>
+            </button>
+          )}
+          <a
+            className="text-blue-600 hover:text-blue-800 font-bold text-sm flex items-center gap-1 group"
+            href="#deals"
+            onClick={() => setSelectedCategory(null)}
+          >
+            <span>View All Deals</span>
+            <span className="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">
+              arrow_forward
+            </span>
+          </a>
+        </div>
       </div>
 
+      {/* Active Category Filter Banner */}
+      {selectedCategory && (
+        <div className="mb-5 bg-gradient-to-r from-blue-50 via-indigo-50 to-blue-50 border border-blue-200/90 rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs animate-in fade-in slide-in-from-top-1 duration-200">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
+              <span className="material-symbols-outlined text-lg">category</span>
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-slate-500 font-medium">Filtered by:</span>
+                <span className="text-xs font-black text-blue-700 bg-white border border-blue-200 px-2.5 py-0.5 rounded-full shadow-2xs">
+                  {selectedCategory}
+                </span>
+              </div>
+              <p className="text-xs text-slate-600 font-medium mt-0.5">
+                Showing {filteredDeals.length} handpicked {selectedCategory} offer{filteredDeals.length === 1 ? "" : "s"}
+              </p>
+            </div>
+          </div>
+          <button
+            onClick={() => setSelectedCategory(null)}
+            className="text-xs font-bold text-slate-700 hover:text-rose-600 bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 px-3.5 py-1.5 rounded-xl transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-sm text-rose-500">close</span>
+            <span>Show All Categories</span>
+          </button>
+        </div>
+      )}
+
       {filteredDeals.length === 0 ? (
-        <div className="bg-white rounded-2xl p-8 sm:p-10 text-center border border-slate-200">
-          <span className="material-symbols-outlined text-4xl text-slate-400 mb-2">search_off</span>
-          <p className="text-slate-600 font-medium">No deals match your search criteria.</p>
+        <div className="bg-white rounded-2xl p-8 sm:p-12 text-center border border-slate-200 space-y-3">
+          <span className="material-symbols-outlined text-5xl text-slate-300">search_off</span>
+          <h4 className="text-base font-bold text-slate-800">No deals found for this selection</h4>
+          <p className="text-xs text-slate-500 max-w-sm mx-auto">
+            Try searching for other products or reset the category filter to browse all current offers.
+          </p>
+          <button
+            onClick={() => setSelectedCategory(null)}
+            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-sm transition cursor-pointer"
+          >
+            Browse All Deals
+          </button>
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3 sm:gap-4">

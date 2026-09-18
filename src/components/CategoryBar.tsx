@@ -13,9 +13,11 @@ export default function CategoryBar() {
       setSelectedCategory(null);
     } else {
       setSelectedCategory(catName);
+      setTimeout(() => {
+        const dealsElem = document.getElementById("deals");
+        dealsElem?.scrollIntoView({ behavior: "smooth" });
+      }, 50);
     }
-    const dealsElem = document.getElementById("deals");
-    dealsElem?.scrollIntoView({ behavior: "smooth" });
   };
 
   const scroll = (direction: "left" | "right") => {
@@ -48,10 +50,10 @@ export default function CategoryBar() {
             {selectedCategory && (
               <button
                 onClick={() => setSelectedCategory(null)}
-                className="text-xs text-rose-600 hover:text-rose-700 font-bold bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-lg transition flex items-center gap-1 cursor-pointer"
+                className="text-xs text-rose-600 hover:text-rose-700 font-bold bg-rose-50 hover:bg-rose-100 border border-rose-200/70 px-3 py-1 rounded-xl transition flex items-center gap-1.5 cursor-pointer shadow-2xs"
               >
-                <span>Clear: {selectedCategory}</span>
-                <span className="material-symbols-outlined text-sm">close</span>
+                <span>Active: <span className="text-slate-900">{selectedCategory}</span></span>
+                <span className="material-symbols-outlined text-sm text-rose-500">close</span>
               </button>
             )}
 
