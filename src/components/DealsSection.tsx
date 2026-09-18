@@ -67,7 +67,7 @@ export default function DealsSection() {
                 className="bg-white rounded-2xl border border-slate-200/80 p-2.5 sm:p-3.5 flex flex-col justify-between hover:shadow-lg transition-all duration-300 group"
               >
                 <div>
-                  <div className="relative w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-2.5 sm:mb-3">
+                  <div className="relative w-full aspect-square bg-slate-50/80 rounded-xl overflow-hidden mb-2.5 sm:mb-3 flex items-center justify-center p-2.5">
                     {product.discountPercent && (
                       <span className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 bg-emerald-600 text-white text-[9px] sm:text-[10px] font-extrabold px-1.5 sm:px-2 py-0.5 rounded-md z-10">
                         {product.discountPercent}% OFF
@@ -90,7 +90,7 @@ export default function DealsSection() {
                       </span>
                     </button>
                     <img
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-xs"
                       src={product.image}
                       alt={product.altText}
                     />

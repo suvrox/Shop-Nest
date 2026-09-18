@@ -79,10 +79,8 @@ export default function Navbar() {
                       }}
                       className="flex items-center gap-2.5 p-2 rounded-xl text-left hover:bg-blue-50/80 transition group text-slate-700 hover:text-blue-600 cursor-pointer"
                     >
-                      <div
-                        className={`w-7 h-7 rounded-lg ${cat.bg} ${cat.text} flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors`}
-                      >
-                        <span className="material-symbols-outlined text-sm">{cat.icon}</span>
+                      <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
+                        <img src={cat.image} alt={cat.name} className="w-full h-full object-contain" />
                       </div>
                       <span className="text-xs font-medium truncate">{cat.name}</span>
                     </button>

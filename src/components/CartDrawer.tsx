@@ -90,7 +90,7 @@ export default function CartDrawer() {
                   <img
                     src={product.image}
                     alt={product.name}
-                    className="w-18 h-18 object-cover rounded-xl border border-slate-200 shrink-0"
+                    className="w-18 h-18 object-contain rounded-xl border border-slate-200 shrink-0 bg-slate-50 p-1"
                   />
                   <div className="flex-1 min-w-0">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">

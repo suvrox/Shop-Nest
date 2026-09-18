@@ -47,7 +47,7 @@ export default function NewArrivals() {
               className="bg-white rounded-2xl border border-slate-200/80 p-2.5 sm:p-3 flex flex-col justify-between hover:shadow-md transition-all duration-300 group relative"
             >
               <div>
-                <div className="relative w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-2.5">
+                <div className="relative w-full aspect-square bg-slate-50/80 rounded-xl overflow-hidden mb-2.5 flex items-center justify-center p-2.5">
                   <button
                     onClick={() => toggleWishlist(product.id)}
                     aria-label="Wishlist"
@@ -65,7 +65,7 @@ export default function NewArrivals() {
                     </span>
                   </button>
                   <img
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-xs"
                     src={product.image}
                     alt={product.altText}
                   />
