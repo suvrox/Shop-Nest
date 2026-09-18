@@ -15,8 +15,8 @@ export default function Newsletter() {
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="rounded-3xl bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white p-8 sm:p-12 relative overflow-hidden shadow-xl shadow-blue-600/20">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div className="rounded-3xl bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white p-5 sm:p-8 md:p-12 relative overflow-hidden shadow-xl shadow-blue-600/20">
         {/* Background decorative circle shapes */}
         <div className="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
         <div className="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-indigo-400/20 blur-2xl pointer-events-none"></div>

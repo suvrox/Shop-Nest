@@ -37,14 +37,14 @@ export default function NewArrivals() {
         </a>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
         {NEW_ARRIVALS.map((product) => {
           const isWishlisted = isInWishlist(product.id);
 
           return (
             <div
               key={product.id}
-              className="bg-white rounded-2xl border border-slate-200/80 p-3 flex flex-col justify-between hover:shadow-md transition-all duration-300 group relative"
+              className="bg-white rounded-2xl border border-slate-200/80 p-2.5 sm:p-3 flex flex-col justify-between hover:shadow-md transition-all duration-300 group relative"
             >
               <div>
                 <div className="relative w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-2.5">

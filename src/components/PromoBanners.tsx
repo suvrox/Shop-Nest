@@ -41,22 +41,22 @@ export default function PromoBanners() {
   ];
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-5">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5">
         {banners.map((b, idx) => (
           <div
             key={idx}
-            className={`relative rounded-2xl overflow-hidden bg-gradient-to-br ${b.bgGradient} p-6 border ${b.borderColor} shadow-sm flex flex-col justify-between group min-h-[220px]`}
+            className={`relative rounded-2xl overflow-hidden bg-gradient-to-br ${b.bgGradient} p-5 sm:p-6 border ${b.borderColor} shadow-sm flex flex-col justify-between group min-h-[190px] sm:min-h-[220px]`}
           >
-            <div className="z-10 max-w-[65%] space-y-1">
-              <span className={`text-xs font-extrabold uppercase tracking-wide ${b.badgeColor}`}>
+            <div className="z-10 max-w-[62%] sm:max-w-[65%] space-y-1">
+              <span className={`text-[11px] sm:text-xs font-extrabold uppercase tracking-wide ${b.badgeColor}`}>
                 {b.badge}
               </span>
-              <h3 className="text-2xl font-black text-slate-900 leading-tight">{b.title}</h3>
-              <p className="text-xs text-slate-600 font-medium pt-1 leading-snug">{b.desc}</p>
+              <h3 className="text-xl sm:text-2xl font-black text-slate-900 leading-tight">{b.title}</h3>
+              <p className="text-[11px] sm:text-xs text-slate-600 font-medium pt-0.5 sm:pt-1 leading-snug">{b.desc}</p>
             </div>
 
-            <div className="z-10 pt-4">
+            <div className="z-10 pt-3 sm:pt-4">
               <a
                 className={`inline-flex items-center gap-1.5 text-xs font-bold bg-white/90 hover:bg-white px-3.5 py-2 rounded-lg shadow-xs transition ${b.btnColor}`}
                 href="#deals"

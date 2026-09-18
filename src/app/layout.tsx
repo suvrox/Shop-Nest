@@ -3,6 +3,7 @@ import "./globals.css";
 import { StoreProvider } from "@/context/StoreContext";
 import CartDrawer from "@/components/CartDrawer";
 import ToastContainer from "@/components/ToastContainer";
+import MobileBottomNav from "@/components/MobileBottomNav";
 
 export const metadata: Metadata = {
   title: "ShopNest - Shop More, Live Better",
@@ -41,11 +42,12 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#f8f9fa] text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-700 min-h-screen">
+      <body className="bg-[#f8f9fa] text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-700 min-h-screen pb-14 sm:pb-0">
         <StoreProvider>
           {children}
           <CartDrawer />
           <ToastContainer />
+          <MobileBottomNav />
         </StoreProvider>
       </body>
     </html>

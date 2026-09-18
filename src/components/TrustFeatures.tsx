@@ -33,26 +33,28 @@ export default function TrustFeatures() {
   ];
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         {features.map((f, idx) => (
           <div
             key={idx}
-            className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4 hover:border-blue-300 transition-all hover:shadow-sm"
+            className="bg-white rounded-2xl p-3 sm:p-5 border border-slate-200/80 shadow-xs flex items-center gap-2.5 sm:gap-4 hover:border-blue-300 transition-all hover:shadow-sm"
           >
             <div
-              className={`w-12 h-12 rounded-2xl ${f.bg} ${f.text} flex items-center justify-center shrink-0`}
+              className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl ${f.bg} ${f.text} flex items-center justify-center shrink-0`}
             >
               <span
-                className="material-symbols-outlined text-2xl"
+                className="material-symbols-outlined text-xl sm:text-2xl"
                 style={{ fontVariationSettings: "'FILL' 1" }}
               >
                 {f.icon}
               </span>
             </div>
-            <div>
-              <h4 className="text-sm font-bold text-slate-900">{f.title}</h4>
-              <p className="text-xs text-slate-500 mt-0.5">{f.desc}</p>
+            <div className="min-w-0">
+              <h4 className="text-xs sm:text-sm font-bold text-slate-900 truncate">{f.title}</h4>
+              <p className="text-[10px] sm:text-xs text-slate-500 mt-0.5 leading-tight line-clamp-1 sm:line-clamp-none">
+                {f.desc}
+              </p>
             </div>
           </div>
         ))}
