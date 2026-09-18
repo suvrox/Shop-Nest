@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ShopNest - Shop More, Live Better</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Public Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Forms and Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2563eb",
+            "primary-dark": "#1d4ed8",
+            "accent": "#ec5b13",
+            "navy-dark": "#0f172a",
+            "navy-light": "#1e293b",
+            "background-light": "#f8f6f6",
+            "background-dark": "#221610",
+          },
+          fontFamily: {
+            "display": ["Public Sans", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "3xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[#f8f9fa] text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-700">
+<!-- 1. Top Utility Banner -->
+<section class="bg-[#0f172a] text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+<div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+<div class="flex items-center space-x-6">
+<span class="flex items-center gap-1.5 text-slate-200">
+<span class="material-symbols-outlined text-[16px] text-amber-400" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span>Free shipping on orders above ₹499</span>
+</span>
+<span class="hidden sm:flex items-center gap-1 hover:text-white transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[15px]">sync_alt</span>
+          Easy Returns
+        </span>
+<span class="hidden md:flex items-center gap-1 hover:text-white transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[15px]">verified_user</span>
+          Secure Payments
+        </span>
+</div>
+<div class="flex items-center space-x-5">
+<span class="flex items-center gap-1 hover:text-white transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[15px]">support_agent</span>
+          24/7 Support
+        </span>
+<span class="border-l border-slate-700 h-3"></span>
+<a class="flex items-center gap-1 text-blue-400 hover:text-blue-300 font-medium" href="#">
+<span class="material-symbols-outlined text-[15px]">smartphone</span>
+          Download App
+        </a>
+</div>
+</div>
+</section>
+<!-- 2. Main Header -->
+<header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4 md:gap-8">
+<!-- Brand Logo -->
+<a class="flex items-center gap-3 shrink-0 group" href="#">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-400 flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+</div>
+<div>
+<div class="text-2xl font-black tracking-tight text-slate-900 leading-none">
+            Shop<span class="text-blue-600">Nest</span>
+</div>
+<span class="text-[10px] text-slate-400 font-medium tracking-wide block uppercase mt-0.5">Shop More, Live Better</span>
+</div>
+</a>
+<!-- Search Bar -->
+<div class="flex-1 max-w-2xl hidden sm:block">
+<form class="relative flex items-center">
+<div class="absolute left-3.5 text-slate-400 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="w-full pl-11 pr-24 py-2.5 bg-slate-100/80 hover:bg-slate-100 focus:bg-white text-sm text-slate-800 placeholder-slate-400 rounded-xl border border-transparent focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all outline-none" placeholder="Search for products, brands and more..." type="text"/>
+<button class="absolute right-1.5 px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all flex items-center gap-1" type="submit">
+            Search
+          </button>
+</form>
+</div>
+<!-- User Actions -->
+<div class="flex items-center gap-3 md:gap-6 shrink-0">
+<!-- Account / Sign In -->
+<a class="flex items-center gap-2 text-slate-700 hover:text-blue-600 transition-colors" href="#">
+<div class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-50 hover:text-blue-600">
+<span class="material-symbols-outlined text-xl">person</span>
+</div>
+<div class="hidden lg:block text-left">
+<span class="text-[11px] text-slate-400 block leading-tight">Welcome</span>
+<span class="text-xs font-bold text-slate-800 leading-none">Account / Sign In</span>
+</div>
+</a>
+<!-- Wishlist -->
+<a class="flex items-center gap-2 text-slate-700 hover:text-rose-600 transition-colors relative" href="#">
+<div class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-rose-50 hover:text-rose-600">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</div>
+<span class="hidden lg:inline text-xs font-bold text-slate-800">Wishlist</span>
+<span class="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+</a>
+<!-- Cart with Badge -->
+<a class="flex items-center gap-2 text-slate-700 hover:text-blue-600 transition-colors" href="#">
+<div class="relative w-9 h-9 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined text-xl">shopping_cart</span>
+<span class="absolute -top-1 -right-1 bg-blue-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-sm">3</span>
+</div>
+<div class="hidden lg:block text-left">
+<span class="text-[11px] text-slate-400 block leading-tight">Cart</span>
+<span class="text-xs font-bold text-slate-900 leading-none">₹5,298</span>
+</div>
+</a>
+</div>
+</div>
+<!-- Mobile Search Row -->
+<div class="px-4 pb-3 sm:hidden">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 text-sm rounded-lg border-none focus:ring-2 focus:ring-blue-500" placeholder="Search for products, brands and more..." type="text"/>
+</div>
+</div>
+</header>
+<!-- 3. Navigation Bar -->
+<nav class="bg-white border-b border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between overflow-x-auto hide-scrollbar">
+<div class="flex items-center space-x-1 sm:space-x-2 py-2.5 shrink-0">
+<!-- All Categories Button -->
+<button class="flex items-center gap-2 bg-slate-900 text-white px-3.5 py-1.5 rounded-lg hover:bg-slate-800 transition mr-2">
+<span class="material-symbols-outlined text-base">menu</span>
+<span>All Categories</span>
+</button>
+<!-- Nav Links -->
+<a class="text-blue-600 font-bold px-3 py-1.5 rounded-lg border-b-2 border-blue-600 bg-blue-50/50" href="#">Home</a>
+<a class="px-3 py-1.5 text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+          Today's Deals
+        </a>
+<a class="px-3 py-1.5 text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors" href="#">Mobiles</a>
+<a class="px-3 py-1.5 text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors" href="#">Electronics</a>
+<a class="px-3 py-1.5 text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors" href="#">Fashion</a>
+<a class="px-3 py-1.5 text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors" href="#">Home &amp; Living</a>
+<a class="px-3 py-1.5 text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors" href="#">Beauty</a>
+<a class="px-3 py-1.5 text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors" href="#">Sports</a>
+<a class="px-3 py-1.5 text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors" href="#">Toys &amp; Kids</a>
+<a class="px-3 py-1.5 text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors" href="#">Books</a>
+<a class="px-3 py-1.5 text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors flex items-center" href="#">
+          More
+          <span class="material-symbols-outlined text-sm">expand_more</span>
+</a>
+</div>
+<div class="hidden xl:flex items-center text-rose-600 font-bold gap-1 pl-4 shrink-0">
+<span class="material-symbols-outlined text-sm animate-pulse">campaign</span>
+<span>Mega Monsoon Carnival Live!</span>
+</div>
+</div>
+</nav>
+<!-- 4. Hero Carousel Section -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6">
+<div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-sky-100 via-blue-50 to-indigo-100 border border-blue-200/60 shadow-lg shadow-blue-500/5">
+<!-- Slider Arrows -->
+<button aria-label="Previous Slide" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 backdrop-blur shadow-md hover:bg-white text-slate-700 flex items-center justify-center transition-all z-20 hover:scale-105">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button aria-label="Next Slide" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 backdrop-blur shadow-md hover:bg-white text-slate-700 flex items-center justify-center transition-all z-20 hover:scale-105">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<div class="grid grid-cols-1 lg:grid-cols-12 items-center p-6 sm:p-10 md:p-14 gap-8">
+<!-- Left Hero Content -->
+<div class="lg:col-span-7 flex flex-col justify-center text-left space-y-5">
+<div class="inline-flex items-center gap-2 bg-blue-600/10 text-blue-700 px-3.5 py-1 rounded-full text-xs font-bold tracking-wide w-fit">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+            MEGA SAVINGS FESTIVAL
+          </div>
+<div class="space-y-2">
+<h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.1]">
+              Big Savings, <br class="hidden sm:inline"/>
+<span class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Bigger Happiness</span>
+</h1>
+<p class="text-base sm:text-lg text-slate-700 font-semibold">
+              Upgrade Your Everyday Life
+            </p>
+<p class="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
+              Discover top brands, latest trends and unbeatable deals all in one place. Best electronics, summer fashion, and home essentials with lightning-fast shipping.
+            </p>
+</div>
+<!-- Hero CTAs -->
+<div class="flex flex-wrap items-center gap-3 pt-2">
+<a class="px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-xl shadow-lg shadow-blue-500/25 transition-all transform hover:-translate-y-0.5 flex items-center gap-2" href="#deals">
+<span>Shop Now</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+<a class="px-6 py-3.5 bg-white hover:bg-slate-100 text-slate-800 text-sm font-bold rounded-xl border border-slate-300 shadow-sm transition-all" href="#deals">
+              Explore Deals
+            </a>
+</div>
+<!-- Badges below Hero text -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-blue-200/50">
+<div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+<span class="material-symbols-outlined text-blue-600 text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>100% Original Products</span>
+</div>
+<div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+<span class="material-symbols-outlined text-blue-600 text-lg" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span>Secure Payments</span>
+</div>
+<div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+<span class="material-symbols-outlined text-blue-600 text-lg" style="font-variation-settings: 'FILL' 1;">autorenew</span>
+<span>Easy Returns</span>
+</div>
+<div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+<span class="material-symbols-outlined text-blue-600 text-lg" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span>Fast Delivery</span>
+</div>
+</div>
+</div>
+<!-- Right Hero Card: Smartphones Spotlight -->
+<div class="lg:col-span-5 relative flex justify-center">
+<div class="w-full max-w-md bg-white/80 backdrop-blur-md rounded-2xl p-6 border border-white shadow-xl relative overflow-hidden group">
+<div class="flex items-center justify-between mb-3">
+<div>
+<span class="text-[11px] font-bold tracking-wider text-blue-600 uppercase">Spotlight Brand Deal</span>
+<h3 class="text-xl font-black text-slate-900 leading-snug">Latest Smartphones</h3>
+</div>
+<span class="bg-rose-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-full shadow-xs">
+                Up to 40% Off
+              </span>
+</div>
+<!-- Overlapping Smartphone Showcase Image -->
+<div class="relative h-60 w-full overflow-hidden rounded-xl bg-gradient-to-b from-slate-100 to-slate-200 flex items-center justify-center my-3">
+<img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" data-alt="Modern premium smartphones displayed together in titanium black, ocean blue, and warm beige finishes against a bright minimalist studio background. The studio is illuminated by soft daylight with high-key lighting that emphasizes sleek glass reflections and contemporary aesthetic. The palette showcases sophisticated metallics with crisp reflections, high dynamic range, and premium tech commercial visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAijKOvBN3EiSYPkn2epAm08JHElomXcnNNzwjGg5J4SPNN2r_PhbOREPqSCOivKzlMrcXafLhW-mriFUmuqs2-7yR0e84KlFT5i1XMzJAu4wrwhRcBU2aNQBjnjdP0wrq2lSOtMFlL9Hpkejk42Vn68OZp9hrmSJs9yVv10n6WPOwSoMPMKpm9lhynXJQtrRGXuuqOpSWtiNRWX1LpWumSFfhQSPH0AFqtrqnBD1MpEoXj1yVHqZvUNw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 text-white">
+<span class="text-xs font-semibold drop-shadow">Next-Gen Flagships</span>
+<p class="text-sm font-bold drop-shadow">Starting at ₹14,999</p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center space-x-1.5">
+<span class="w-6 h-2 rounded-full bg-blue-600"></span>
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+</div>
+<a class="text-blue-600 font-bold text-xs hover:text-blue-700 flex items-center gap-1 group-hover:underline" href="#">
+                Shop Now <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Category Circular Icons Bar -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+<div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs relative">
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Explore Top Categories</h3>
+<span class="text-xs text-slate-400 font-medium hidden sm:inline">Browse by favorite department</span>
+</div>
+<div class="flex items-center justify-between gap-3 overflow-x-auto hide-scrollbar scroll-smooth py-1">
+<!-- Category Item: Mobiles -->
+<a class="flex flex-col items-center gap-2 shrink-0 group min-w-[70px]" href="#">
+<div class="w-14 h-14 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-all shadow-xs group-hover:shadow-md">
+<span class="material-symbols-outlined text-2xl">smartphone</span>
+</div>
+<span class="text-xs font-semibold text-slate-700 group-hover:text-blue-600 text-center">Mobiles</span>
+</a>
+<!-- Category Item: Laptops -->
+<a class="flex flex-col items-center gap-2 shrink-0 group min-w-[70px]" href="#">
+<div class="w-14 h-14 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-xs group-hover:shadow-md">
+<span class="material-symbols-outlined text-2xl">laptop_mac</span>
+</div>
+<span class="text-xs font-semibold text-slate-700 group-hover:text-indigo-600 text-center">Laptops</span>
+</a>
+<!-- Category Item: Electronics -->
+<a class="flex flex-col items-center gap-2 shrink-0 group min-w-[70px]" href="#">
+<div class="w-14 h-14 rounded-full bg-cyan-50 text-cyan-600 flex items-center justify-center group-hover:bg-cyan-600 group-hover:text-white transition-all shadow-xs group-hover:shadow-md">
+<span class="material-symbols-outlined text-2xl">headphones</span>
+</div>
+<span class="text-xs font-semibold text-slate-700 group-hover:text-cyan-600 text-center">Electronics</span>
+</a>
+<!-- Category Item: Fashion -->
+<a class="flex flex-col items-center gap-2 shrink-0 group min-w-[70px]" href="#">
+<div class="w-14 h-14 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white transition-all shadow-xs group-hover:shadow-md">
+<span class="material-symbols-outlined text-2xl">checkroom</span>
+</div>
+<span class="text-xs font-semibold text-slate-700 group-hover:text-rose-600 text-center">Fashion</span>
+</a>
+<!-- Category Item: Home & Living -->
+<a class="flex flex-col items-center gap-2 shrink-0 group min-w-[70px]" href="#">
+<div class="w-14 h-14 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition-all shadow-xs group-hover:shadow-md">
+<span class="material-symbols-outlined text-2xl">chair</span>
+</div>
+<span class="text-xs font-semibold text-slate-700 group-hover:text-amber-600 text-center">Home &amp; Living</span>
+</a>
+<!-- Category Item: Beauty -->
+<a class="flex flex-col items-center gap-2 shrink-0 group min-w-[70px]" href="#">
+<div class="w-14 h-14 rounded-full bg-fuchsia-50 text-fuchsia-600 flex items-center justify-center group-hover:bg-fuchsia-600 group-hover:text-white transition-all shadow-xs group-hover:shadow-md">
+<span class="material-symbols-outlined text-2xl">spa</span>
+</div>
+<span class="text-xs font-semibold text-slate-700 group-hover:text-fuchsia-600 text-center">Beauty</span>
+</a>
+<!-- Category Item: Appliances -->
+<a class="flex flex-col items-center gap-2 shrink-0 group min-w-[70px]" href="#">
+<div class="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-xs group-hover:shadow-md">
+<span class="material-symbols-outlined text-2xl">kitchen</span>
+</div>
+<span class="text-xs font-semibold text-slate-700 group-hover:text-emerald-600 text-center">Appliances</span>
+</a>
+<!-- Category Item: Sports -->
+<a class="flex flex-col items-center gap-2 shrink-0 group min-w-[70px]" href="#">
+<div class="w-14 h-14 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white transition-all shadow-xs group-hover:shadow-md">
+<span class="material-symbols-outlined text-2xl">fitness_center</span>
+</div>
+<span class="text-xs font-semibold text-slate-700 group-hover:text-orange-600 text-center">Sports</span>
+</a>
+<!-- Category Item: Toys & Kids -->
+<a class="flex flex-col items-center gap-2 shrink-0 group min-w-[70px]" href="#">
+<div class="w-14 h-14 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition-all shadow-xs group-hover:shadow-md">
+<span class="material-symbols-outlined text-2xl">smart_toy</span>
+</div>
+<span class="text-xs font-semibold text-slate-700 group-hover:text-purple-600 text-center">Toys &amp; Kids</span>
+</a>
+<!-- Category Item: Books -->
+<a class="flex flex-col items-center gap-2 shrink-0 group min-w-[70px]" href="#">
+<div class="w-14 h-14 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center group-hover:bg-teal-600 group-hover:text-white transition-all shadow-xs group-hover:shadow-md">
+<span class="material-symbols-outlined text-2xl">menu_book</span>
+</div>
+<span class="text-xs font-semibold text-slate-700 group-hover:text-teal-600 text-center">Books</span>
+</a>
+<!-- Category Item: Grocery -->
+<a class="flex flex-col items-center gap-2 shrink-0 group min-w-[70px]" href="#">
+<div class="w-14 h-14 rounded-full bg-lime-50 text-lime-600 flex items-center justify-center group-hover:bg-lime-600 group-hover:text-white transition-all shadow-xs group-hover:shadow-md">
+<span class="material-symbols-outlined text-2xl">shopping_basket</span>
+</div>
+<span class="text-xs font-semibold text-slate-700 group-hover:text-lime-600 text-center">Grocery</span>
+</a>
+<!-- Category Item: Health -->
+<a class="flex flex-col items-center gap-2 shrink-0 group min-w-[70px]" href="#">
+<div class="w-14 h-14 rounded-full bg-red-50 text-red-600 flex items-center justify-center group-hover:bg-red-600 group-hover:text-white transition-all shadow-xs group-hover:shadow-md">
+<span class="material-symbols-outlined text-2xl">ecg_heart</span>
+</div>
+<span class="text-xs font-semibold text-slate-700 group-hover:text-red-600 text-center">Health</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 6. Promo 3-Column Banner Grid -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<!-- Banner 1: Fashion -->
+<div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-rose-100 via-pink-50 to-orange-100 p-6 border border-rose-200/70 shadow-sm flex flex-col justify-between group min-h-[220px]">
+<div class="z-10 max-w-[65%] space-y-1">
+<span class="text-xs font-extrabold text-rose-600 uppercase tracking-wide">Big Fashion Sale</span>
+<h3 class="text-2xl font-black text-slate-900 leading-tight">Min. 50% Off</h3>
+<p class="text-xs text-slate-600 font-medium pt-1 leading-snug">Top brands. Latest styles. Limited time only.</p>
+</div>
+<div class="z-10 pt-4">
+<a class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 hover:text-rose-800 bg-white/90 hover:bg-white px-3.5 py-2 rounded-lg shadow-xs transition" href="#">
+<span>Shop Now</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="absolute right-0 bottom-0 top-0 w-[42%] overflow-hidden">
+<img class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" data-alt="A stylish young woman joyfully carrying pastel luxury shopping bags in a modern sunlit boutique mall. The scene is bathed in warm natural light with high-key photography aesthetics and soft blush tones. The composition highlights chic contemporary urban fashion with crisp textures and vibrant cheerful shopping mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1GqAaMn4OVwPXG-1s3unK6tEiO-43FDuRUsNv98cK0N01l5h7_7O0xc0AJ2fxbrgUMnAB5Dak5FCC_4asYPZVqkmn6L-fDNA4ozg_0T36-p7uQg1P53AU2F3a9HjmeO86NZbpJnXzHeA1tboDkUEIwSAW7FxCx6jsnmIgFOMZk4-rOoTnqt1fYiMFSulrNbN8UcKdFGUUX6DrONveTDDFFe60l3asmC34cuIb4IxJBl6H02FcheJY9w"/>
+</div>
+</div>
+<!-- Banner 2: Home -->
+<div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-amber-50 via-yellow-50 to-emerald-50 p-6 border border-amber-200/70 shadow-sm flex flex-col justify-between group min-h-[220px]">
+<div class="z-10 max-w-[65%] space-y-1">
+<span class="text-xs font-extrabold text-amber-700 uppercase tracking-wide">Upgrade Your Home</span>
+<h3 class="text-2xl font-black text-slate-900 leading-tight">Up to 60% Off</h3>
+<p class="text-xs text-slate-600 font-medium pt-1 leading-snug">Best deals on furniture, decor &amp; appliances.</p>
+</div>
+<div class="z-10 pt-4">
+<a class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:text-amber-900 bg-white/90 hover:bg-white px-3.5 py-2 rounded-lg shadow-xs transition" href="#">
+<span>Shop Now</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="absolute right-0 bottom-0 top-0 w-[42%] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A Scandinavian modern cozy living room with a neutral linen fabric sofa, textured cushions, elegant indoor fiddle leaf fig plant, and warm ambient sunlight streaming through sheer curtains. The photography features clean architectural angles, bright airy aesthetics, natural wood tones, and peaceful serene interior design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8INQvVXZnYYwWSb_ZMLoDCANaTRH1zw4JROnTZqg58vi8PqsIX0-b9Qujm5Xl2fgv9FH7af8auFybi6BJSPEhgcDl-a8hrhWb2Vu0y1h7qQAvu9d9J0L-lVxyC0T-yUuLkwe8g9v1CfSgLg95Wl-XgOXitdQNjYCkX353wilJvbOCErY1x4OkzYCE5d726jG_MSNgoACWw497mWs995Ho9bLa_lzEMBIj_Z2plEwYQwvdfUNLN7IXqg"/>
+</div>
+</div>
+<!-- Banner 3: Electronics -->
+<div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-blue-100 via-sky-50 to-indigo-100 p-6 border border-blue-200/70 shadow-sm flex flex-col justify-between group min-h-[220px]">
+<div class="z-10 max-w-[65%] space-y-1">
+<span class="text-xs font-extrabold text-blue-700 uppercase tracking-wide">Top Electronics</span>
+<h3 class="text-2xl font-black text-slate-900 leading-tight">Up to 45% Off</h3>
+<p class="text-xs text-slate-600 font-medium pt-1 leading-snug">Smart gadgets for a smarter, connected you.</p>
+</div>
+<div class="z-10 pt-4">
+<a class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-800 hover:text-blue-900 bg-white/90 hover:bg-white px-3.5 py-2 rounded-lg shadow-xs transition" href="#">
+<span>Shop Now</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="absolute right-0 bottom-0 top-0 w-[42%] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Matte dark blue high-fidelity wireless over-ear headphones placed next to a sleek fitness smartwatch on a minimalist metallic pedestal. The studio lighting is soft and directional with subtle cyan reflections and clean tech styling. The composition is crisp, sophisticated, premium, and aligns with modern gadget commerce aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC33_GQ99RWKq8ByR6Yn6MC9tujuxZ6gHNaGGljHgGTwpTZ1mt_coquU5N9AIBq8YBcaHJHcg8CmGW3hajHxI2ZmPIw13S8kok7bZSlmbr8q7FtIVDYQekJtICfdTQVn2kdobcg7WiSgIxiqgKulpEeKafEqV5wnWvDVVHuZWixcEuAZ15l9uK00R4yxGhaG1RxWr_SyW160RWvBT1fThXCfTH9ipzFICNX0EdRbWFP-w8I8pf4H1junw"/>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. 'Today's Best Deals' Section -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6" id="deals">
+<div class="flex flex-wrap justify-between items-end gap-3 mb-6">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-rose-500 text-2xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Today's Best Deals</h2>
+</div>
+<p class="text-sm text-slate-500 mt-1">Grab the best offers before they're gone! Handpicked daily discounts.</p>
+</div>
+<a class="text-blue-600 hover:text-blue-800 font-bold text-sm flex items-center gap-1 group" href="#">
+<span>View All Deals</span>
+<span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<!-- 6 Products Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+<!-- Deal 1: Samsung Galaxy S24 5G -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 flex flex-col justify-between hover:shadow-lg transition-all duration-300 group">
+<div>
+<div class="relative w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-3">
+<span class="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md z-10">37% OFF</span>
+<button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur text-slate-400 hover:text-rose-500 flex items-center justify-center transition z-10">
+<span class="material-symbols-outlined text-base">favorite</span>
+</button>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Premium Samsung Galaxy S24 5G smartphone in Onyx Black finish placed front and back in studio setting. Crisp dynamic lighting showcases the triple-lens camera array and ultra-slim bezels. The background is a clean light grey studio stage emphasizing product design and sleek modern electronics craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACjIjjQqWXPYTF16XlHoYTRqEzU4q_XTaltJ9Gi729_yJdFc7KAKGPyTDJHHFiCuqipInXmObPdN-ini2MfopkMidCm5tuJraHHGYialxOKeEYk66750CTvc1b_-jLS_913u--VPE_vfO8H0zsJiOXgPEhbpdwATE_du5SIY0LsZInidRfqTPbEAmIu9O3m9G9PhRtV-4fYaGRUujLeVzFgwTzMYDBQ-4Yy04_2RjDlCapamuJpgddFA"/>
+</div>
+<span class="text-[11px] font-semibold text-slate-400 block uppercase">Samsung</span>
+<h4 class="text-xs font-bold text-slate-800 line-clamp-2 mt-0.5 leading-snug">Samsung Galaxy S24 5G (Onyx Black, 256GB)</h4>
+<div class="flex items-center gap-1.5 mt-2">
+<div class="flex items-center bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded text-[11px] font-bold">
+<span>4.5</span>
+<span class="material-symbols-outlined text-[12px] ml-0.5" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-[11px] text-slate-400">(12.4K)</span>
+</div>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100">
+<div class="flex items-baseline gap-2 mb-2.5">
+<span class="text-base font-black text-slate-900">₹49,999</span>
+<span class="text-xs text-slate-400 line-through">₹79,999</span>
+</div>
+<button class="w-full py-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs font-bold rounded-lg shadow-xs transition flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+            Add to Cart
+          </button>
+</div>
+</div>
+<!-- Deal 2: boAt Airdopes 141 -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 flex flex-col justify-between hover:shadow-lg transition-all duration-300 group">
+<div>
+<div class="relative w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-3">
+<span class="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md z-10">42% OFF</span>
+<button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur text-slate-400 hover:text-rose-500 flex items-center justify-center transition z-10">
+<span class="material-symbols-outlined text-base">favorite</span>
+</button>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="boAt Airdopes 141 true wireless earbuds resting outside their sleek charging case with glowing LED indicator lights. Studio shot with soft white light highlighting ergonomic matte plastic texture. The aesthetic is clean, vibrant, sporty, and focused on consumer audio electronics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfAK4jIHhQ2jaRv_fglprvtUVp09AxofMUx1BwYlnUsNa_1BpHkdeZM4uk-XIS4sayotqr_rlfo9KjUCHPfpPNYjE8f29JNnD1fvUKHfbE3b0G6PGXNRlw68CUW1i2vKMoAQjRH3PXn1UBq132HSXARskoazEIruCMIcGOgkULXKBCHGUDHrwbxL8xVHaBhG58j329ljbEGO8m000kHFtJDAdTa0njHv-ed1nmA0os-SO8hx1PPrUZ2Q"/>
+</div>
+<span class="text-[11px] font-semibold text-slate-400 block uppercase">boAt</span>
+<h4 class="text-xs font-bold text-slate-800 line-clamp-2 mt-0.5 leading-snug">boAt Airdopes 141 True Wireless Earbuds with 42H Playtime</h4>
+<div class="flex items-center gap-1.5 mt-2">
+<div class="flex items-center bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded text-[11px] font-bold">
+<span>4.3</span>
+<span class="material-symbols-outlined text-[12px] ml-0.5" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-[11px] text-slate-400">(8.1K)</span>
+</div>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100">
+<div class="flex items-baseline gap-2 mb-2.5">
+<span class="text-base font-black text-slate-900">₹1,799</span>
+<span class="text-xs text-slate-400 line-through">₹3,499</span>
+</div>
+<button class="w-full py-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs font-bold rounded-lg shadow-xs transition flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+            Add to Cart
+          </button>
+</div>
+</div>
+<!-- Deal 3: Noise ColorFit Pro 5 -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 flex flex-col justify-between hover:shadow-lg transition-all duration-300 group">
+<div>
+<div class="relative w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-3">
+<span class="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md z-10">35% OFF</span>
+<button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur text-slate-400 hover:text-rose-500 flex items-center justify-center transition z-10">
+<span class="material-symbols-outlined text-base">favorite</span>
+</button>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Noise ColorFit Pro 5 smartwatch featuring bright AMOLED display showcasing colorful fitness metrics and metallic midnight blue strap. Set against soft neutral architectural stone background with crisp side lighting. The style is modern, active, high-tech, and elegantly polished." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8Y3KEz3FO9BNfaESt_jYuqGWMTFxlW1Ce-jy-taRmjcU0DJU1YHBL271ot09sLF4H3PxnhU5ko31nSck-Mm4e-dPLIeTnmWk4winBI5iw0TwF7txLUVbWECtiq5KxUYZp4jgWunuPTtAd5JYHtn75swEJRva4t_q0SFatA87guQk-NbbWitj96uQ6EMpjDxTULcsvq-QHOr3tEtUoEGCoa9_wQIRCLDoHiA7-cF3Q4D6aJmFgFwHEMA"/>
+</div>
+<span class="text-[11px] font-semibold text-slate-400 block uppercase">Noise</span>
+<h4 class="text-xs font-bold text-slate-800 line-clamp-2 mt-0.5 leading-snug">Noise ColorFit Pro 5 Smartwatch 1.85'' AMOLED Display</h4>
+<div class="flex items-center gap-1.5 mt-2">
+<div class="flex items-center bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded text-[11px] font-bold">
+<span>4.4</span>
+<span class="material-symbols-outlined text-[12px] ml-0.5" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-[11px] text-slate-400">(6.2K)</span>
+</div>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100">
+<div class="flex items-baseline gap-2 mb-2.5">
+<span class="text-base font-black text-slate-900">₹3,499</span>
+<span class="text-xs text-slate-400 line-through">₹5,499</span>
+</div>
+<button class="w-full py-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs font-bold rounded-lg shadow-xs transition flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+            Add to Cart
+          </button>
+</div>
+</div>
+<!-- Deal 4: HP 15s Intel Core i5 -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 flex flex-col justify-between hover:shadow-lg transition-all duration-300 group">
+<div>
+<div class="relative w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-3">
+<span class="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md z-10">28% OFF</span>
+<button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur text-slate-400 hover:text-rose-500 flex items-center justify-center transition z-10">
+<span class="material-symbols-outlined text-base">favorite</span>
+</button>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Sleek silver HP 15s laptop computer open at a 110-degree angle on a white minimal desk with colorful wallpaper displayed on its micro-edge screen. Clean commercial product photography with soft shadows and crisp highlights. Professional, productivity-focused, modern office aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlmQo_kiLVctK_dgpN_nYsqjxEXbo7_oC0goiIT3NUxYW-ots5U3U2auRmYBqMxvPx0GPfBMBoJ2EYjfp87s-yTCAFJRqWP2ZB6foCnFWhXnzgZ3PDe1T7G5iGKVf9RVjQSAa1in8eaStey5OcEczLP6Et7NJIFti62_WuZJRa-x7lFXgjVLZ4WAdDDyuR8AcriAKM-RQd4uNXnWf4aRvl2tNUZ_4BbzBvZIG4irB2qSUF5MUFfjMpGQ"/>
+</div>
+<span class="text-[11px] font-semibold text-slate-400 block uppercase">HP</span>
+<h4 class="text-xs font-bold text-slate-800 line-clamp-2 mt-0.5 leading-snug">HP 15s Intel Core i5 (16GB RAM/512GB SSD/FHD)</h4>
+<div class="flex items-center gap-1.5 mt-2">
+<div class="flex items-center bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded text-[11px] font-bold">
+<span>4.6</span>
+<span class="material-symbols-outlined text-[12px] ml-0.5" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-[11px] text-slate-400">(2.1K)</span>
+</div>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100">
+<div class="flex items-baseline gap-2 mb-2.5">
+<span class="text-base font-black text-slate-900">₹52,999</span>
+<span class="text-xs text-slate-400 line-through">₹73,999</span>
+</div>
+<button class="w-full py-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs font-bold rounded-lg shadow-xs transition flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+            Add to Cart
+          </button>
+</div>
+</div>
+<!-- Deal 5: Nike Air Max Men's Shoes -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 flex flex-col justify-between hover:shadow-lg transition-all duration-300 group">
+<div>
+<div class="relative w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-3">
+<span class="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md z-10">40% OFF</span>
+<button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur text-slate-400 hover:text-rose-500 flex items-center justify-center transition z-10">
+<span class="material-symbols-outlined text-base">favorite</span>
+</button>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Side profile of Nike Air Max Men's running shoes in dynamic white, royal blue, and vibrant orange accents floating slightly above a clean white platform. High energy commercial sports photography with crisp focus on breathable mesh textures and visible air cushioning sole. Vibrant, athletic, and contemporary." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqNbC9VA87kcSbCh5V_RkpNl5kNv7cdLy9RMRc0Pc8Hq1XqXZ2HfPUbzLRw0OEWA51whESWPBLVpCkuWYSkaYQ_NKNGt7p2guSEkQz6BLt9yIbRo0qyOROnwdnVA04iMGZoTpkXtijDopOuIxtsuvpaDzQ9ntiLFSFq1fKqfdLCKt9wKpF2uI8KnaOhQhUZrQFGsvh-KoVikQkpn8iZ2CQMBRlp228fuN7Kbqxl_FZd9VwaNeG20XOpg"/>
+</div>
+<span class="text-[11px] font-semibold text-slate-400 block uppercase">Nike</span>
+<h4 class="text-xs font-bold text-slate-800 line-clamp-2 mt-0.5 leading-snug">Nike Air Max Men's Running Shoes Lightweight Breathable</h4>
+<div class="flex items-center gap-1.5 mt-2">
+<div class="flex items-center bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded text-[11px] font-bold">
+<span>4.5</span>
+<span class="material-symbols-outlined text-[12px] ml-0.5" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-[11px] text-slate-400">(2.4K)</span>
+</div>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100">
+<div class="flex items-baseline gap-2 mb-2.5">
+<span class="text-base font-black text-slate-900">₹5,999</span>
+<span class="text-xs text-slate-400 line-through">₹9,999</span>
+</div>
+<button class="w-full py-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs font-bold rounded-lg shadow-xs transition flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+            Add to Cart
+          </button>
+</div>
+</div>
+<!-- Deal 6: Philips Air Fryer -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 flex flex-col justify-between hover:shadow-lg transition-all duration-300 group">
+<div>
+<div class="relative w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-3">
+<span class="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md z-10">33% OFF</span>
+<button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur text-slate-400 hover:text-rose-500 flex items-center justify-center transition z-10">
+<span class="material-symbols-outlined text-base">favorite</span>
+</button>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Modern matte black Philips digital air fryer displayed on a white marble kitchen countertop beside fresh rosemary and organic vegetables. Warm sunny kitchen morning light highlighting sleek touch control interface. Clean, inviting, culinary lifestyle aesthetic with sharp product details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbhrs5Ay_nr62e_A2MHGrakWjxPq8nnVMzJFjYaglnElrebg7AM_Cu61EB1IywNsRrAklMsNLeReCQQI8WaePjdSUwnTDLcBeQwLgOotDsFwsiMzpcKFV6lkH1YZeDvxE75Yxs_yyiJZaj5PE43QylKBvRSmpOGfJ7PSsTdhLb8LSBJJY2lZjw_hBg6b5FQq-mvT_thkwR80HcZWDoFofpqBsDdn_CXh_8EFyuBSpS00rf9mHLugz5QA"/>
+</div>
+<span class="text-[11px] font-semibold text-slate-400 block uppercase">Philips</span>
+<h4 class="text-xs font-bold text-slate-800 line-clamp-2 mt-0.5 leading-snug">Philips Air Fryer (4.1L, HD9252) Rapid Air Technology</h4>
+<div class="flex items-center gap-1.5 mt-2">
+<div class="flex items-center bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded text-[11px] font-bold">
+<span>4.4</span>
+<span class="material-symbols-outlined text-[12px] ml-0.5" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-[11px] text-slate-400">(1.8K)</span>
+</div>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100">
+<div class="flex items-baseline gap-2 mb-2.5">
+<span class="text-base font-black text-slate-900">₹7,999</span>
+<span class="text-xs text-slate-400 line-through">₹11,999</span>
+</div>
+<button class="w-full py-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs font-bold rounded-lg shadow-xs transition flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+            Add to Cart
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. Trust & Value Proposition Bar -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4 hover:border-blue-300 transition">
+<div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900">Free Shipping</h4>
+<p class="text-xs text-slate-500 mt-0.5">On all orders above ₹499</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4 hover:border-blue-300 transition">
+<div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">published_with_changes</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900">Easy Returns</h4>
+<p class="text-xs text-slate-500 mt-0.5">Hassle-free 10 day returns</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4 hover:border-blue-300 transition">
+<div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900">Secure Payments</h4>
+<p class="text-xs text-slate-500 mt-0.5">100% safe &amp; encrypted</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4 hover:border-blue-300 transition">
+<div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900">24/7 Support</h4>
+<p class="text-xs text-slate-500 mt-0.5">We're always here to help</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. 'New Arrivals' Section -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+<div class="flex flex-wrap justify-between items-end gap-3 mb-6">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-600 text-2xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">New Arrivals</h2>
+</div>
+<p class="text-sm text-slate-500 mt-1">Explore the latest products from top brands just landed this week.</p>
+</div>
+<a class="text-blue-600 hover:text-blue-800 font-bold text-sm flex items-center gap-1 group" href="#">
+<span>View All</span>
+<span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<!-- 6 New Arrival Cards -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+<!-- New Arrival 1: Sony WH-CH520 -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-3 flex flex-col justify-between hover:shadow-md transition group">
+<div class="w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-2.5">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Sony WH-CH520 wireless beige headphones displayed on a warm stone podium with clean architectural studio backlighting. Soft minimal aesthetics with gentle shadows and elegant modern commercial styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvIOd553CQbunnZJ7Qz3pa9vArKl0LJU2gFNgJUGarZdpCA88hys_n_wRlzsTyIYPbgtF8LEHmFHUZy51i2JtepqSDqOepLycs_UN-AXdAKrbbNKcPF-pYxOXA3UB96P4B0zcfzwlkBQSJgJHAzabl-3yBWsoha1iH9lbp5rDWu4Hao5L9QjzOg352KhDzovVrjWel9GMP92hcmTnAWGNKBJokiV6PfE5N0gJ4PfBUqATa3hPHvgykLQ"/>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug">Sony WH-CH520 Wireless Headphones</h4>
+<p class="text-sm font-black text-slate-900 mt-2">₹4,990</p>
+</div>
+</div>
+<!-- New Arrival 2: Bella Vita Perfume -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-3 flex flex-col justify-between hover:shadow-md transition group">
+<div class="w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-2.5">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Luxury glass bottle of Bella Vita luxury perfume 100ml with golden accents standing on reflective surface with water ripples and warm golden ambient light. Elegant high-end cosmetic packaging photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARWHHUkCG9oulZBfO6ljcBnL5DXj7vgD-vc-Ccg6Zp-xQT5mpFrDKid-P8Gs0-ZefRMS2baBviDKTDrRB_9VHYRmwpkUI_yf5wa-vWPGu4LBHR0afanG_mK8LBWEhSZtL8i9nbIQv9_6IltDc3_xTD6oEO7yD7X8rwf7IwjjZEvyVzYuIQmawUsXR-RQdzqiXdZw6HgfEDMLvBqi5fawOBO1KMfauL0VDveDWck8-eSHa9vmJ-s4zaiQ"/>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug">Bella Vita Luxury Perfume 100ml</h4>
+<p class="text-sm font-black text-slate-900 mt-2">₹599</p>
+</div>
+</div>
+<!-- New Arrival 3: Prestige Cooktop -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-3 flex flex-col justify-between hover:shadow-md transition group">
+<div class="w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-2.5">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Prestige induction cooktop featuring glossy black crystal glass top and push button controls in an organized contemporary kitchen environment. Crisp commercial product photo with balanced soft highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVO-ZNcNCF7PX7SXlt-iJsPrqD-KwUyDnYLFzWsEQOavPVNMMFRLiMhtNmWxo87o8tkPcCVxQWcO-PZsWAnPiswzk1xkEvMGYgotn8-lFECqVhZiLr-lNvcJvRRJie5cvIxeh5jL_HXAMTAJcqnf1cP1SXM34szhlTEToOZBmjiuYKAPqdh4n9jxo9rDxjxOGkfu2Vx-xlAuTUU04ovBlvJojWGkgXpclZyc7q60C7OgF48YT4Kt-hAA"/>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug">Prestige Induction Cooktop 1900W</h4>
+<p class="text-sm font-black text-slate-900 mt-2">₹2,199</p>
+</div>
+</div>
+<!-- New Arrival 4: Women's Floral Dress -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-3 flex flex-col justify-between hover:shadow-md transition group">
+<div class="w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-2.5">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Elegantly draped women's floral summer dress in soft pastel pink and yellow botanicals suspended against a neutral textured studio background. Bright gentle fashion catalog lighting with delicate fabric folds." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz8EaC-tefNpM8FkwsXC_QPRR-7GI-Ad0riV1S5WLK1vgCqPYYFej8hJHX602BqUD1cQXoK0p2t0cxJpj_5oheOwjpNALFAUdFt146nwTpP8yjEE0KozR2AMeNhhMMJwnDpQRfjy7atbQQ9ifmpqAoTWdOE_YWOmBa6t4h0JOviTJHYf0rm9fkRiOV_wQbMRyAWmQdExpMXnCFOhM4IYUJJGX1RtwOcQRKy_wZv8Uy028dLvgkxDqjPA"/>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug">Women's Floral Midi Summer Dress</h4>
+<p class="text-sm font-black text-slate-900 mt-2">₹1,299</p>
+</div>
+</div>
+<!-- New Arrival 5: Safari Laptop Backpack -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-3 flex flex-col justify-between hover:shadow-md transition group">
+<div class="w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-2.5">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Durable water-resistant Safari laptop backpack in charcoal grey with teal zip accents standing upright against minimalist studio surface. Clean modern commuter bag aesthetic with sharp texture details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3w6c3h0opjAAebUHQan1WzSF_8ls9M25eH4TyvThuGl1_KW7lcPK-bEzamd0wB8jTGGxLN7dB7E9LjNYm7tQP2X3tRFhF2D14UYBp2qkxfyyokbNz-IxxQ6iYIYB53u0gjsK5PD09xNdecZvkGfuRe-ATx12wASTWPYtNY2SXBmIBkKPAViS6jDWcneTB_JE73Byk9n2KnZrWNlgu5wcW4PU6tmQEHnmyFkRc3T9GMIhB49BzelkE-w"/>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug">Safari Laptop Backpack 30L</h4>
+<p class="text-sm font-black text-slate-900 mt-2">₹1,499</p>
+</div>
+</div>
+<!-- New Arrival 6: GoPro HERO12 -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-3 flex flex-col justify-between hover:shadow-md transition group">
+<div class="w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-2.5">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="GoPro HERO12 Black action camera mounted on a mini tripod showcasing waterproof front color screen in an outdoor adventure setting with subtle water droplets. High impact tech photography with razor sharp contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCns_JjkxdTmXPkKACQbcnVx8coNFFUiYtlj6ePTy4HV7YV2jAfFdJ2pmcEUaZsw39bUFmaeHGcW1bFHHPNgGoPojfHqtPul4aWZCVXL5kIf-H2klXLKhNuCnmYWnZzGPTR0VJgg7ITuwNKOkjMPLwpsXrS3Z5rCOYBDHLai1HLu3u3IwTmXAVDIzFRJX-biMqjSBfQTBjtx1k5KCJFdR8UeeWkGDlojGjCuAR8uK125NtPqgQt_dMtYw"/>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug">GoPro HERO12 Action Camera 5.3K</h4>
+<p class="text-sm font-black text-slate-900 mt-2">₹32,999</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 10. Blue CTA / Newsletter Banner -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<div class="rounded-3xl bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white p-8 sm:p-12 relative overflow-hidden shadow-xl shadow-blue-600/20">
+<!-- Background decorative circle shapes -->
+<div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+<div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-indigo-400/20 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+<!-- Left Text & Gift Illustration -->
+<div class="lg:col-span-7 flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+<div class="w-20 h-20 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-4xl text-amber-300" style="font-variation-settings: 'FILL' 1;">featured_seasonal_and_gifts</span>
+</div>
+<div class="space-y-2">
+<span class="inline-block px-3 py-0.5 rounded-full bg-blue-500/40 text-blue-100 text-xs font-bold tracking-wider uppercase">Member Benefits</span>
+<h3 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">Get Exclusive Offers &amp; Updates</h3>
+<p class="text-blue-100 text-sm sm:text-base max-w-lg leading-relaxed">
+              Subscribe to our newsletter and never miss a flash deal, coupon drop, or seasonal sale! Get ₹200 off your first order.
+            </p>
+</div>
+</div>
+<!-- Right Email Form -->
+<div class="lg:col-span-5 w-full">
+<form class="flex flex-col sm:flex-row items-center gap-2 bg-white/10 p-2 rounded-2xl backdrop-blur-md border border-white/20">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-blue-200 text-lg">mail</span>
+<input class="w-full pl-10 pr-4 py-3 bg-transparent text-white placeholder-blue-200/80 text-sm focus:outline-none border-none ring-0 focus:ring-0" placeholder="Enter your email address..." type="email"/>
+</div>
+<button class="w-full sm:w-auto px-6 py-3 bg-white text-blue-700 hover:bg-blue-50 active:bg-blue-100 text-sm font-black rounded-xl shadow-md transition-all shrink-0" type="submit">
+              Subscribe
+            </button>
+</form>
+<p class="text-[11px] text-blue-200 mt-2 text-center sm:text-left">No spam ever. Unsubscribe anytime with a single click.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 11. Footer -->
+<footer class="bg-slate-900 text-slate-300 pt-16 pb-8 border-t border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Top Footer Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
+<!-- Brand Info -->
+<div class="lg:col-span-2 space-y-4">
+<a class="flex items-center gap-3" href="#">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-500 to-cyan-400 flex items-center justify-center text-white shadow-md">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+</div>
+<div>
+<div class="text-2xl font-black tracking-tight text-white leading-none">
+                Shop<span class="text-blue-500">Nest</span>
+</div>
+<span class="text-[10px] text-slate-400 font-medium tracking-wide block uppercase mt-0.5">Shop More, Live Better</span>
+</div>
+</a>
+<p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+            ShopNest is India's premier online shopping destination, bringing you genuine products across fashion, electronics, home decor, beauty, and daily groceries at unbeatable value with express doorstep delivery.
+          </p>
+<!-- Social Icons -->
+<div class="flex items-center space-x-3 pt-2">
+<a aria-label="Facebook" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-blue-600 hover:text-white flex items-center justify-center text-slate-400 transition" href="#">
+<span class="material-symbols-outlined text-base">thumb_up</span>
+</a>
+<a aria-label="Instagram" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-600 hover:text-white flex items-center justify-center text-slate-400 transition" href="#">
+<span class="material-symbols-outlined text-base">photo_camera</span>
+</a>
+<a aria-label="YouTube" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-red-600 hover:text-white flex items-center justify-center text-slate-400 transition" href="#">
+<span class="material-symbols-outlined text-base">smart_display</span>
+</a>
+<a aria-label="Twitter" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-white flex items-center justify-center text-slate-400 transition" href="#">
+<span class="material-symbols-outlined text-base">tag</span>
+</a>
+<a aria-label="Pinterest" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-red-500 hover:text-white flex items-center justify-center text-slate-400 transition" href="#">
+<span class="material-symbols-outlined text-base">push_pin</span>
+</a>
+</div>
+</div>
+<!-- Quick Links -->
+<div class="space-y-3">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider">Quick Links</h4>
+<ul class="space-y-2 text-xs">
+<li><a class="hover:text-white transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Contact Us</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-white transition-colors" href="#">ShopNest Blog</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Press &amp; Media</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Sell on ShopNest</a></li>
+</ul>
+</div>
+<!-- Customer Service -->
+<div class="space-y-3">
+<h4 class="text-xs font-bold text-white uppercase tracking-wider">Customer Service</h4>
+<ul class="space-y-2 text-xs">
+<li><a class="hover:text-white transition-colors" href="#">Track Your Order</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Returns &amp; Refunds</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Shipping &amp; Delivery Info</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Help Center &amp; FAQs</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Terms &amp; Conditions</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Privacy Policy</a></li>
+</ul>
+</div>
+<!-- Download App & Payment -->
+<div class="space-y-4">
+<div>
+<h4 class="text-xs font-bold text-white uppercase tracking-wider mb-2.5">Download Our App</h4>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-2.5 bg-slate-800 hover:bg-slate-700 px-3 py-2 rounded-xl border border-slate-700 transition" href="#">
+<span class="material-symbols-outlined text-emerald-400 text-xl">play_arrow</span>
+<div class="text-left">
+<span class="text-[9px] text-slate-400 uppercase leading-none block">Get it on</span>
+<span class="text-xs font-bold text-white leading-tight">Google Play</span>
+</div>
+</a>
+<a class="flex items-center gap-2.5 bg-slate-800 hover:bg-slate-700 px-3 py-2 rounded-xl border border-slate-700 transition" href="#">
+<span class="material-symbols-outlined text-slate-200 text-xl">phone_iphone</span>
+<div class="text-left">
+<span class="text-[9px] text-slate-400 uppercase leading-none block">Download on the</span>
+<span class="text-xs font-bold text-white leading-tight">App Store</span>
+</div>
+</a>
+</div>
+</div>
+<div>
+<h5 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">100% Secure Payments</h5>
+<div class="flex items-center gap-2 flex-wrap text-slate-400">
+<span class="px-2 py-1 bg-slate-800 rounded border border-slate-700 text-[10px] font-bold text-white">VISA</span>
+<span class="px-2 py-1 bg-slate-800 rounded border border-slate-700 text-[10px] font-bold text-white">Mastercard</span>
+<span class="px-2 py-1 bg-slate-800 rounded border border-slate-700 text-[10px] font-bold text-white">UPI</span>
+<span class="px-2 py-1 bg-slate-800 rounded border border-slate-700 text-[10px] font-bold text-white">Paytm</span>
+<span class="px-2 py-1 bg-slate-800 rounded border border-slate-700 text-[10px] font-bold text-white">NetBanking</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Bar -->
+<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+<p>© 2024 ShopNest Technologies India Pvt. Ltd. All rights reserved.</p>
+<div class="flex items-center space-x-4">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">language</span>
+            India | English
+          </span>
+<span>•</span>
+<a class="hover:text-slate-400" href="#">Privacy</a>
+<span>•</span>
+<a class="hover:text-slate-400" href="#">Terms</a>
+<span>•</span>
+<a class="hover:text-slate-400" href="#">Security</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
